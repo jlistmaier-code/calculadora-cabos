@@ -1,0 +1,267 @@
+/* Configurações Gerais */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f7; /* Cinza azulado bem leve */
+    padding: 30px;
+    color: #2c3e50;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: #1a3a5a;
+    border-left: 5px solid #007bff;
+    padding-left: 15px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Container para permitir scroll lateral se a tabela for muito grande */
+.container-tabela {
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #d1d9e6;
+}
+
+/* Estilo da Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+/* Cabeçalho da Tabela - Ajuste para permitir altura */
+th {
+    background-color: #f8f9fa;
+    color: #333;
+    font-size: 10px; /* Diminuímos um pouco para caber mais */
+    text-transform: uppercase;
+    border: 1px solid #ccc;
+    padding: 10px 2px;
+    text-align: center;
+    vertical-align: bottom; /* Alinha o texto na base antes de girar */
+    height: 180px; /* Altura fixa para os títulos verticais caberem */
+}
+
+/* Ajuste específico para as colunas que você quer manter largas */
+th:first-child {
+    writing-mode: horizontal-tb; /* A descrição do circuito fica melhor na horizontal */
+    transform: none;
+    width: 450px; 
+    vertical-align: middle;
+    text-align: center;      /* Centraliza horizontalmente */
+}
+
+/* Células da Tabela */
+td {
+    border: 1px solid #ccc;
+    padding: 0; /* Remove padding para o input ocupar tudo */
+    font-size: 14px;
+    text-align: center;      /* Centraliza horizontalmente */
+    white-space: normal;      /* Permite que o texto quebre em várias linhas */
+    word-wrap: break-word;    /* Força a quebra de palavras muito longas */
+    overflow-wrap: break-word; /* Garante compatibilidade com navegadores modernos */
+    line-height: 1.2;         /* Ajusta o espaço entre as linhas para não grudarem */
+}
+
+/* Inputs e Selects dentro da tabela */
+input, select {
+    width: 100%;
+    height: 35px;
+    border: none;
+    padding: 5px;
+    box-sizing: border-box; /* Garante que o padding não aumente o tamanho */
+    background-color: transparent;
+    font-size: 12px;
+}
+
+input:focus, select:focus {
+    background-color: #e8f0fe; /* Cor de destaque ao clicar */
+    outline: none;
+}
+
+/* Células Amarelas (Resultados) */
+.celula-calculo {
+    background-color: #ffff00;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    color: #333;
+}
+
+/* Botão de Calcular */
+.btn-calcular {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    box-shadow: 0 2px 5px rgba(0,123,255,0.3);
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn-linha{
+    background-color: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    box-shadow: 0 2px 5px rgba(0,123,255,0.3);
+    transition: transform 0.1s, background-color 0.2s;
+    margin-left: 10px;
+}
+
+btn-linha:hover{
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+btn-calcular:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+.btn-calcular:active {
+    transform: translateY(0);
+}
+
+.btn-linha:active{
+    transform: translateY(0);
+}
+
+/* Classe para o texto ficar em pé */
+.texto-vertical {
+    writing-mode: vertical-lr; /* Escreve da vertical para a direita */
+    transform: rotate(180deg); /* Gira para ficar legível de baixo para cima */
+    white-space: nowrap; /* Impede que o texto quebre linha dentro da rotação */
+    margin: 0 auto;
+    text-align: center;      /* Centraliza horizontalmente */
+    vertical-align: middle;
+}
+
+.btn-calcular:hover {
+    background-color: #0056b3;
+}
+
+.btn-linha:hover{
+    background-color: #0056b3;
+}
+
+.col-maiscurta {
+    min-width: 30px;
+}
+
+.col-curta {
+    min-width: 60px;
+}
+
+.col-padrao {
+    min-width: 100px;
+}
+
+.col-larga {
+    min-width: 250px;
+}
+
+.escondido {
+    display: none; /* Isso faz com que a coluna e todo o seu conteúdo sumam da tela */
+    /*background-color: #f0f0f0; /* Fica cinza em vez de sumir durante os testes */
+}
+
+.status-aprovado {
+    background-color: #28a745;
+    color: white;
+    font-weight: bold;
+}
+
+.status-reprovado {
+    background-color: #dc3545;
+    color: white;
+    font-weight: bold;
+}
+
+.container-terra {
+    margin-top: 30px; /* Aumente este valor se quiser mais espaço */
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #d1d9e6;
+    width: fit-content; /* Faz a tabela ocupar apenas o espaço necessário */
+}
+
+/* Seleciona especificamente a tabela do terra para reduzir o tamanho */
+.container-terra th.mesma-linha {
+    height: auto !important;      /* Cancela os 180px de altura */
+    writing-mode: horizontal-tb;  /* Garante que o texto fique na horizontal */
+    transform: none;              /* Remove qualquer rotação */
+    font-size: 11px;              /* Tamanho da letra */
+    padding: 5px 10px !important; /* Espaço interno reduzido */
+    width: auto;                  /* Deixa a largura fluida */
+    vertical-align: middle;       /* Centraliza o texto verticalmente */
+}
+
+.container-terra td.mesma-linha {
+    height: auto !important;
+}
+
+/* Ajuste no select para não ficar muito alto */
+#selecao-terra {
+    height: 25px; 
+    font-size: 11px;
+}
+
+.tag-circuito {
+    white-space: normal;
+    word-wrap: break-word;
+    height: auto;
+    line-height: 1.2;
+}
+
+#corpo-tabela td {
+    height: auto;
+    vertical-align: middle;
+}
+
+#corpo-tabela:active tr:hover,
+#corpo-tabela[style*="crosshair"] tr:hover {
+    background-color: rgba(220, 53, 69, 0.2) !important;
+}
+
+.campo-vazio{
+    border: 2px solid #dc3545 !important;
+    background-color: #fff8f8 !important; 
+}
+
+/* Esta regra só funciona na hora de imprimir */
+@media print {
+    .quebra-pagina {
+        break-before: page; /* Comando moderno */
+        page-break-before: always; /* Compatibilidade para navegadores antigos */
+        margin-top: 0; /* Garante que não haja espaço sobrando no topo da folha */
+    }
+
+    /* Opcional: Esconde botões na impressão */
+    .btn-imprimir, .btn-voltar {
+        display: none !important;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+

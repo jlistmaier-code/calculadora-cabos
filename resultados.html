@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório de Dimensionamento</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <h1>RELATÓRIO TÉCNICO DE CABOS</h1>
+    <button class="no-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+
+    <div>
+        <h1>PARÂMETROS DOS CIRCUITOS</h1>    
+        <table id="tabela-parametros">
+            <thead>
+                <tr>
+                    <th class="col-larga">TAG</th>
+                    <th>TIPO DE CARGA<br>ALIM - ALIMENTADOR<br>M - PARTIDA DIRETA<br>SS - SOFT STARTER<br>IFM - INVERSOR<br>DE FREQUÊNCIA</th>
+                    <th>POTÊNCIA (kW)</th>
+                    <th>TIPO DE CORRENTE</th>
+                    <th>TENSÃO (V)</th>
+                    <th class="col-curta">SISTEMA</th>
+                    <th>N° DE CABOS POR FASE</th>
+                    <th>TIPO DE ISOLAÇÃO DO CABO</th>
+                    <th>FATOR DE POTÊNCIA</th>
+                    <th>FATOR DE POTÊNCIA<br>NA PARTIDA</th>
+                    <th>RENDIMENTO</th>
+                    <th>Ip/In</th>
+                    <th>CORRENTE NOMINAL (A)</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-parametros"></tbody>
+        </table>
+    </div>
+
+    <div class="quebra-pagina">
+        <h1>CAPACIDADE DE CONDUÇÃO</h1>
+        <table id="tabela-capacidade">
+            <thead>
+                <tr>
+                    <th class="col-larga">TAG</th>
+                    <th>METODO DE INSTALAÇÃO</th>
+                    <th>RESISTIVIDADE TÉRMICA<br>DO SOLO (K.m/W)</th>
+                    <th>FATOR DE CORREÇÃO<br>RESIST. TÉRMICA DO SOLO</th>
+                    <th>FATOR DE CORREÇÃO<br>TEMPERATURA</th>
+                    <th>FATOR DE CORREÇÃO<br>FATOR DE AGRUPAMENTO</th>
+                    <th>CORRENTE CORRIGIDA<br>(A)</th>
+                    <th>SEÇÃO ADOTADA<br>mm²</th>
+                    <th>CAPACIDADE DE CONDUÇÃO<br>(A)</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-capacidade"></tbody>
+        </table>
+    </div>
+
+    <div class="quebra-pagina">
+        <h1>QUEDA DE TENSÃO</h1>
+        <table id="tabela-queda">
+            <thead>                
+                <tr>
+                    <th class="col-larga">TAG</th>
+                    <th>RESISTÊNCIA DO CABO<br>(Ω/km)</th>
+                    <th>REATÂNCIA DO CABO<br>(Ω/km)</th>
+                    <th>COMPRIMENTO DO CIRCUITO<br>(m)</th>
+                    <th>QUEDA DE TENSÃO ADMISSÍVEL<br>EM REGIME (%)</th>
+                    <th>QUEDA DE TENSÃO ADMISSÍVEL<br>NA PARTIDA (%)</th>
+                    <th>QUEDA DE TENSÃO CALCULADA<br>EM REGIME<br>(%)</th>
+                    <th>QUEDA DE TENSÃO CALCULADA<br>NA PARTIDA<br>(%)</th>
+                    <th>SEÇÃO ADOTADA<br>(mm²)</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-queda"></tbody>
+        </table>
+    </div>
+
+    <div class="quebra-pagina">
+        <h1>CURTO-CIRCUITO</h1>
+        <table id="tabela-curto">
+            <thead>
+                <tr>
+                    <th class="col-larga">TAG</th>
+                    <th>CORRENTE DE CURTO SIMÉTRICA<br>(kA)</th>
+                    <th>TEMPO DE<br>CURTO-CIRCUITO(s)</th>
+                    <th>TEMPERATURA MÁX. DE <br>CURTO-CIRCUITO (°C)</th>
+                    <th>TEMPERATURA MÁX. P/ SERVIÇO<br>CONTÍNUO</th>
+                    <th>SEÇÃO MÍNIMA PARA<br>ESTE CRITÉRIO (mm)</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-curto"></tbody>
+        </table>
+    </div>
+
+    <div class="quebra-pagina">
+        <h1>RESULTADOS</h1>
+        <table id="tabela-resultados">
+            <thead>
+                <tr>
+                    <th class="col-larga">TAG</th>
+                    <th>CABO DIMENSSIONADO<br>(mm²)</th>
+                    <th>CABO TERRA DIMENSSIONADO<br>(mm²)</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-resultados"></tbody>
+        </table>
+    </div>
+
+    <script>
+    window.onload = function() {
+        const dados = JSON.parse(localStorage.getItem('dadosCalculo') || '[]');
+
+        const corpoParametros = document.getElementById('corpo-parametros');  
+        const corpoCapacidade = document.getElementById('corpo-capacidade'); 
+        const corpoQueda = document.getElementById('corpo-queda'); 
+        const corpoCurto = document.getElementById('corpo-curto'); 
+        const corpoResultados = document.getElementById('corpo-resultados');   
+
+        dados.forEach(item => {
+
+            //tabela parametros
+            corpoParametros.innerHTML += `
+                <tr>
+                    <td>${item.tag || "-"}</td>
+                    <td>${item.tipodecarga || "-"}</td>
+                    <td>${item.potencia || "0"}</td>
+                    <td>${item.tipodecorrente || "-"}</td>
+                    <td>${item.tensao || "0"}</td>
+                    <td>${item.sistemacircuito || "-"}</td>
+                    <td>${item.numerodecabosporfase || "0"}</td>
+                    <td>${item.isolacaodocabo || "-"}</td>
+                    <td>${item.fatordepotencia || "0"}</td>
+                    <td>${item.fatorpotenciapart || "0"}</td>
+                    <td>${item.rendimento || "0"}</td>
+                    <td>${item.ipin || "0"}</td>
+                    <td>${item.correntenom || "0.00"}</td>
+                </tr>
+            `;
+
+            //tabela capacidade
+            corpoCapacidade.innerHTML += `
+                <tr>
+                    <td>${item.tag || "-"}</td>
+                    <td>${item.metododeInstalacao || "-"}</td>
+                    <td>${item.resistividadeTermSolo || "0"}</td>
+                    <td>${item.fatorResistividadeSolo || "0"}</td>
+                    <td>${item.fatorTemperatura || "0"}</td>
+                    <td>${item.fatorAgrupamento || "0"}</td>
+                    <td>${item.correnteCorrigida || "0"}</td>
+                    <td>${item.secaoAdotada || "-"}</td>
+                    <td>${item.capacidadeConducao || "0"}</td>
+                    <td class="${item.fundoStatus1}">${item.Status1 || "N/A"}</td>
+                </tr>
+            `;
+
+            //tabela queda
+            corpoQueda.innerHTML += `
+                <tr>
+                    <td>${item.tag || "-"}</td>
+                    <td>${item.resistenciaCabo || "-"}</td>
+                    <td>${item.reatanciaCabo || "0"}</td>
+                    <td>${item.comprimentoCircuito || "0"}</td>
+                    <td>${item.quedaTensaoAdmissivelRegime || "0"}</td>
+                    <td>${item.quedaTensaoAdmissivelPartida || "0"}</td>
+                    <td>${item.quedaTensaoCalculadaRegime || "0"}</td>
+                    <td>${item.quedaTensaoCalculadaPartida || "0"}</td>
+                    <td>${item.secaoAdotada || "-"}</td>
+                    <td class="${item.fundoStatus2}">${item.Status2 || "N/A"}</td>
+                </tr>
+            `;
+
+            //tabela curto
+            corpoCurto.innerHTML += `
+                <tr>
+                    <td>${item.tag || "-"}</td>
+                    <td>${item.correnteCurtoSimetrica || "0"}</td>
+                    <td>${item.tempoCurtoCircuito || "0"}</td>
+                    <td>${item.temperaturaMaxCurtoCircuito || "0"}</td>
+                    <td>${item.temperaturaMaxServicoContinuo || "0"}</td>
+                    <td>${item.secaoMinimaCurtoCircuito || "-"}</td>
+                    <td class="${item.fundoStatus3}">${item.Status3 || "N/A"}</td>
+                </tr>
+            `;
+
+            //tabela resultados
+            corpoResultados.innerHTML += `
+                <tr>
+                    <td>${item.tag || "-"}</td>
+                    <td>${item.caboDimenssionado || "-"}</td>
+                    <td>${item.caboTerraDimenssionado || "-"}</td>
+                </tr>
+            `;
+
+        });
+    
+    };
+</script>
+</body>
+</html>

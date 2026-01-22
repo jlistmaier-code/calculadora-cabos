@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Cabos - Planilha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CALCULADORA DE CABOS</h1>
+        <p>Preencha os dados para obter o cabo ideal para sua aplicação.</p>
+    </header>
+
+    <div class="container-tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th>TAG OU DESCRIÇÃO DO CIRCUITO</th>
+                    <th class="col-curta texto-vertical">TIPO DE CARGA<br>ALIM - ALIMENTADOR<br>M - PARTIDA DIRETA<br>SS - SOFT STARTER<br>IFM - INVERSOR DE FREQUÊNCIA</th>
+                    <th class="col-maiscurta texto-vertical">POTÊNCIA (kW)</th>
+                    <th class="col-maiscurta texto-vertical">TIPO DE CORRENTE</th>
+                    <th class="col-maiscurta texto-vertical">TENSÃO (V)</th>
+                    <th class="col-maiscurta texto-vertical">FREQUÊNCIA (Hz)</th>
+                    <th class="col-curta texto-vertical">SISTEMA</th>
+                    <th class="col-maiscurta texto-vertical">N° DE CABOS POR FASE</th>
+                    <th class="escondido">TIPO DE ISOLAÇÃO</th>
+                    <th class="col-maiscurta texto-vertical">FATOR DE POTÊNCIA</th>
+                    <th class="col-maiscurta texto-vertical">FATOR DE POTÊNCIA NA PARTIDA</th>
+                    <th class="col-maiscurta texto-vertical">RENDIMENTO</th>
+                    <th class="col-maiscurta">Ip/In</th>
+                    <th class="escondido col-maiscurta texto-vertical">CORRENTE NOMINAL (A)</th>
+                    <th class="escondido">CORRENTE DE PARTIDA (A)</th>
+                    <th class="col-padrao texto-vertical">MANEIRA DE INSTALAÇÃO</th>
+                    <th class="escondido">METODO DE INSTALÇÃO</th>
+                    <th class="col-maiscurta texto-vertical">N° DE CIRCUITO NA INFRA</th>
+                    <th class="col-maiscurta texto-vertical">TEMPERATURA (°c)</th>
+                    <th class="col-maiscurta texto-vertical">RESISTIVIDADE TÉRMICA DO SOLO <br> (k.m/W)</th>
+                    <th class="escondido texto-vertical">FC = RESISTIVIDADE TÉRMICA DO SOLO</th>
+                    <th class="escondido texto-vertical">FC = TEMPERATURA</th>
+                    <th class="escondido texto-vertical">FC = FATOR DE AGRUPAMENTO</th>
+                    <th class="col-larga">CONDUTOR</th>
+                    <th class="col-maiscurta texto-vertical">SEÇÃO ADOTADA<br>(mm²)</th>
+                    <th class="col-curta texto-vertical">TIPO DO CONDUTOR<br>Cobre | Alumínio</th>
+                    <th class="col-maiscurta texto-vertical">COMPRIMENTO DO CIRCUITO<br>(m)</th>
+                    <th class="escondido texto-vertical">CAPACIDADE DE CONDUÇÃO (A)</th>
+                    <th class="escondido texto-vertical">QUEDA DE TENSÃO ADMISSÍVEL EM REGIME</th>
+                    <th class="escondido texto-vertical">QUEDA DE TENSÃO ADMISSÍVEL NA PARTIDA</th>
+                    <th class="col-maiscurta texto-vertical">CORRENTE DE CURTO SIMÉTRICA<br>(kA)</th>
+                    <th class="col-maiscurta texto-vertical">TEMPO DE CURTO-CIRCUITO<br>(s)</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-tabela">
+                <tr>
+                    <td><input type="text" class="tag-circuito" placeholder="Ex: Motor Bomba 01"></td>
+
+                    <td>
+                        <select type="text" class="tipo-carga">
+                            <option value="alimentador">ALM</option>
+                            <option value="partida_direta">M</option>
+                            <option value="soft_starter">SS</option>
+                            <option value="inversor_freq">IFM</option>
+                        </select>
+                    </td>
+
+                    <td><input type="number" class="col-padrao potencia" placeholder="0.0"></td>
+
+                    <td>
+                        <select type="text" class="tipo-corrente">
+                            <option value="ca">CA</option>
+                            <option value="cc">CC</option>
+                        </select>
+                    </td>
+                    
+                    <td>
+                        <input type="number" class="tensao" placeholder="0">
+                    </td>
+
+                    <td>
+                        <select type="number" class="frequencia">
+                            <option value="50">50</option>
+                            <option value="60">60</option>
+                        </select>
+                    </td>
+
+                    <td>
+                        <select type="text" class="sistema">
+                            <option value="bifasico">Bifásico</option>
+                            <option value="trifasico">Trifásico</option>
+                        </select>
+                    </td>
+
+                    <td><input type="number" class="cabos-paralelos" placeholder="0"></td>
+                    <td type="text" class="escondido celula-calculo tipo-isolacao" id="res-isolação">#N/D</td>
+                    <td><input type="number" class="fator-potencia" placeholder="0.0"></td>
+                    <td><input type="number" class="fator-potencia-part" placeholder="0.0"></td>
+                    <td><input type="number" class="rendimento" placeholder="1"></td>
+                    <td><input type="number" class="ipin" placeholder="1"></td>
+                    <td type="number" class="escondido celula-calculo corrente-nominal" id="res-corrente_nom">#N/D</td>
+                    <td type="number" class="escondido corrente-partida" id="res-corrente_par">#N/D</td>
+                    
+                     <td>
+                        <select type="text" class="maneira-instalacao">
+                            <option value="1A1">Cabos unipolares em eletroduto circular embutido em parede term. isolante</option>
+                            <option value="2A2">Cabo Multipolar em eletroduto circular embutido em parede term. isolante</option>
+                            <option value="3B1">Cabos unipolares em eletroduto aparente sobre parede</option>
+                            <option value="4B2">Cabo multipolar em eletroduto aparente sobre parede</option>
+                            <option value="5B1">Cabos unipolares em eletroduto aparente de seção não circular sobre parede</option>
+                            <option value="6B2">Cabo multipolar em eletroduto aparente de seção não circular sobre parede</option>
+                            <option value="7B1">Cabos unipolares em eletroduto de seção circular embutido em alvenaria</option>
+                            <option value="8B2">Cabo multipolar em eletroduto de seção circular embutido em alvenaria</option>
+                            <option value="11C">Cabo sobre parede ou espaçado desta menos de 0,3 vez o diâmetro do cabo</option>
+                            <option value="11AC">Cabo fixado diretamente no teto</option>
+                            <option value="11BC">Cabo afastado do teto mais de 0,3 vez o diâmetro do cabo</option>
+                            <option value="12C">Cabos bandeja não perfurada, perfilado ou prateleira</option>
+                            <option value="13E">Cabo multipolar em bandeja perfurada, horizontal ou vertical</option>
+                            <option value="13F">Cabos unipolares em bandeja perfurada, horizontal ou vertical</option>
+                            <option value="14E">Cabo multipolar sobre suportes horizontais, eletrocalha aramada ou tela</option>
+                            <option value="14F">Cabos unipolares sobre suportes horizontais, eletrocalha aramada ou tela</option>
+                            <option value="15E">Cabo multipolar afastado da parede mais de 0,3 vez o diâmetro do cabo</option>
+                            <option value="15F">Cabos unipolares afastados da parede mais de 0,3 vez o diâmetro do cabo</option>
+                            <option value="16E">Cabo multipolar em leito</option>
+                            <option value="16F">Cabos unipolares em leito</option>
+                            <option value="17E">Cabo multipolar suspenso por cabo de suporte, encorporado ou não</option>
+                            <option value="17F">Cabos unipolares suspenso por cabo de suporte, encorporado ou não</option>
+                            <option value="18G">Condutores nus ou isolados sobre isoladores</option>
+                            <option value="21B2">Cabos unipolares ou cabos multipolares em espaço de construção</option>
+                            <option value="21B1">Cabos unipolares ou cabos multipolares em espaço de construção De > 5</option>
+                            <option value="22B2">Condutores isolados em eletroduto de seção circular em espaço de construção</option>
+                            <option value="22B1">Condutores isolados em eletroduto de seção circular em espaço de construção V>20</option>
+                            <option value="23B2">Cabos unipolares ou cabo multipolar em eletroduto de seção circular em espaço de construção</option>
+                            <option value="24B2">Condutores isolados em eletroduto de seção não-circular ou eletrocalha em espaço de construção</option>
+                            <option value="24B1">Condutores isolados em eletroduto de seção não-circular ou eletrocalha em espaço de construção V>20</option>
+                            <option value="25B2">Cabos unipolares ou cabo multipolar em eletroduto de seção não circuilar ou eletrocalha em espaço de construção</option>
+                            <option value="26B2">Condures isolados em eletroduto de seção não-circular embutido em alvenaria V menor que 5</option>
+                            <option value="26B1">Condures isolados em eletroduto de seção não-circular embutido em alvenaria V>5</option>
+                            <option value="27B2">Cabos unipolares ou cabo multipolar em eletroduto de seção não-circular embutido em alvenaria</option>
+                            <option value="31B1">Condutores isolados ou cabos unipolares em eletrocalha sobre parede em percurso horiozntal ou vertical</option>
+                            <option value="32B1">Condutores isolados ou cabos unipolares em eletrocalha sobre parede em percurso horiozntal ou vertical</option>
+                            <option value="31B2">Cabo multipolar em elertocalha sobre parede em percurso horizontal ou vertical</option>
+                            <option value="32B2">Cabo multipolar em elertocalha sobre parede em percurso horizontal ou vertical</option>
+                            <option value="33B1">Cabos unipolares em canaleta fechada embutida no piso</option>
+                            <option value="34B2">Cabo multipolar em canaleta fechada embutida no piso</option>
+                            <option value="35B1">Cabos unipolares em eletrocalha ou perfilado suspensa(o)</option>
+                            <option value="36B2">Cabo multipolar em eletrocalha ou perfilado suspensa(o)</option>
+                            <option value="41B2">Cabos unipolares em eletroduto de seção contido em canaleta fechada com percurso horizontal ou vertical V menor que 20</option>
+                            <option value="41B1">Cabos unipolares em eletroduto de seção contido em canaleta fechada com percurso horizontal ou vertical V>20</option>
+                            <option value="42B1">Condutores unipolares em eletroduto de seção circular contido em canaleta centilada embutida no piso</option>
+                            <option value="43B1">Cabo multipolar em canaleta ventilada embutida no piso</option>
+                            <option value="51A1">Cabo multipolar embutido diretamento em parede termicamente isolante</option>
+                            <option value="52C">Cabo unipolar ou multipolar embuti diretamento em alvenaria sem proteção mecânica adicional</option>
+                            <option value="53C">Cabo multipolar embutido diretamente em alvenaria com proteção mecânica adicional</option>
+                            <option value="61D">Cabo multipolar em eletroduto ou canaleta não ventilada enterrado</option>
+                            <option value="61AD">Cabo unipolar em eletroduto ou canaleta não ventilada enterrado</option>
+                            <option value="63D">Cabo unipolar diretamente enterrado com proteção mecânica adicional</option>
+                            <option value="71A1">Cabos unipolares em moldura</option>
+                            <option value="72B1">Cabo multipolar em canaleta provida de separações sobre parede</option>
+                            <option value="72B2">Cabos unipolares em canaleta provida de separações sobre parede</option>
+                            <option value="72AB1">Cabo multipolar em canaleta provida de separações sobre parede</option>
+                            <option value="72AB2">Cabos unipolares em canaleta provida de separações sobre parede</option>
+                            <option value="73A1">Cabos unipolares ou cabo multipolar embutido em caixilho de porta</option>
+                            <option value="74A1">Cabos unipolares ou cabo multipolar embutido em caixilho de janela</option>
+                            <option value="75B1">Cabos unipolares em canaleta embutida em parede</option>
+                            <option value="75AB2">Cabo multipolar em canaleta embutida em parede</option>
+                        </select>
+                    </td>
+                    <td class="escondido celula-calculo metodo-instalacao" id="metodo_inst">#N/D</td>
+                    <td>
+                        <select type="text" class="num-circuito">
+                            <option value="num-circuito-infra1">1</option>
+                            <option value="num-circuito-infra2">2</option>
+                            <option value="num-circuito-infra3">3</option>
+                            <option value="num-circuito-infra4">4</option>
+                            <option value="num-circuito-infra5">5</option>
+                            <option value="num-circuito-infra6">6</option>
+                            <option value="num-circuito-infra7">7</option>
+                            <option value="num-circuito-infra8">8</option>
+                            <option value="num-circuito-infra9-11">9 a 11</option>
+                            <option value="num-circuito-infra12-15">12 a 15</option>
+                            <option value="num-circuito-infra16-19">16 a 19</option>
+                            <option value="num-circuito-infra>=20">>= 20</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select type="text" class="temperatura">
+                            <option value="temperatura-10">10</option>
+                            <option value="temperatura-15">15</option>
+                            <option value="temperatura-20">20</option>
+                            <option value="temperatura-25">25</option>
+                            <option value="temperatura-30">30</option>
+                            <option value="temperatura-35">35</option>
+                            <option value="temperatura-40">40</option>
+                            <option value="temperatura-45">45</option>
+                            <option value="temperatura-50">50</option>
+                            <option value="temperatura-55">55</option>
+                            <option value="temperatura-60">60</option>
+                            <option value="temperatura-65">65</option>
+                            <option value="temperatura-70">70</option>
+                            <option value="temperatura-75">75</option>
+                            <option value="temperatura-80">80</option>
+                        </select>
+                    </td>
+                    <td><input placeholder="2,5">
+                        <select type="text" class="resist-solo">
+                            <option value="resistividade-term-solo1">1</option>
+                            <option value="resistividade-term-solo1.5">1,5</option>
+                            <option value="resistividade-term-solo2">2</option>
+                            <option value="resistividade-term-solo2.5">2,5</option>
+                            <option value="resistividade-term-solo3">3</option>
+                        </select>
+                    </td>
+                    <td type="number" class="escondido celula-calculo fc-resist-solo" id="fc-res">#N/D</td>
+                    <td type="number" class="escondido celula-calculo fc-temperatura" id="fc-temp">#N/D</td>
+                    <td type="number" class="escondido celula-calculo fc-agrupamento" id="fc-agrup">#N/D</td>
+                    <td>
+                        <select type="text" class="cabeamento">
+                            <option value="afu-uni">Prysmian Afumex 0,6/1kV unipolar</option>
+                            <option value="afu-bi">Prysmian Afumex 0,6/1kV bipolar</option>
+                            <option value="afu-tri">Prysmian Afumex 0,6/1kV tripolar</option>
+                            <option value="afu-tetra">Prysmian Afumex 0,6/1kV tetrapolar</option>
+                            <option value="sin-uni">Prysmian Sintenax Flex 0,6/1kV unipolar</option>
+                            <option value="sin-bi">Prysmian Sintenax Flex 0,6/1kV bipolar</option>
+                            <option value="sin-tri">Prysmian Sintenax Flex 0,6/1kV tripolar</option>
+                            <option value="sin-tetra">Prysmian Sintenax Flex 0,6/1kV tetraipolar</option>
+                            <option value="gsette-uni">Gsette VFD EPR 0,6/1kV 1 condutor + 1 Terra</option>
+                            <option value="gsette-tri">Gsette VFD EPR 0,6/1kV 3 condutores + 1 Terra</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select type="text" class="secao">
+                            <option value="secao-1.5">1,5</option>
+                            <option value="secao-2.5">2,5</option>
+                            <option value="secao-4">4</option>
+                            <option value="secao-6">6</option>
+                            <option value="secao-10">10</option>
+                            <option value="secao-16">16</option>
+                            <option value="secao-25">25</option>
+                            <option value="secao-35">35</option>
+                            <option value="secao-50">50</option>
+                            <option value="secao-70">70</option>
+                            <option value="secao-95">95</option>
+                            <option value="secao-120">120</option>
+                            <option value="secao-150">150</option>
+                            <option value="secao-185">185</option>
+                            <option value="secao-240">240</option>
+                            <option value="secao-300">300</option>
+                            <option value="secao-400">400</option>
+                            <option value="secao-500">500</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select type="text" class="material-cabo">
+                            <option value="cabo-cobre">Cobre</option>
+                            <option value="cabo-alum">Alumínio</option>
+                        </select>
+                    </td>
+                    <td><input type="number" class="comprimento-circuito" placeholder="0"></td>
+                    <td type="number" class="escondido celula-calculo capac-conducao" id="capacidade-conducao">#N/D</td>
+                    <td type="number" class="escondido celula-calculo queda-tensao" id="queda-regime">#N/D</td>
+                    <td type="number" class="escondido celula-calculo queda-tensao-part" id="queda partida">#N/D</td>
+                    <td><input type="number" class="curto-circuito" placeholder="0"></td>
+                    <td><input type="number" class="col-curta temp-curto" placeholder="0"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container-terra">
+        <table>
+            <thead>
+                
+            </thead>
+            <tbody id="corpo-terra">
+                <tr>
+                    <th class="mesma-linha" colspan="2">TERRA COM A MESMA BITOLA QUE A FASE?</th>
+                    <td class="mesma-linha" style="text-align: center;">
+                        <select id="selecao-terra" type="text" class="selecao-terra">
+                            <option value="nao">NÂO</option>
+                            <option value="sim">SIM</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button type="button" class="btn-calcular">Calcular</button>
+        <button type="button" id="btn-adc-linha" class="btn-linha">Adicionar Novo Circuito</button>
+        <button type="button" id="btn-remov-linha" class="btn-linha">Remover Circuito</button>
+    </div>
+    <script src="script.js"></script>
+
+    <div id="obs" class="container-terra">
+         <th>OBS: NÃO UTILIZE VIRGULA EM NÚMEROS DECIMÁIS, UTILIZE PONTO</th>
+    </div>
+</body>
+</html>
